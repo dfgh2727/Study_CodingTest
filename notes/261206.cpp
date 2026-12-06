@@ -103,7 +103,7 @@ vector<string> solution(int n, vector<int> arr1, vector<int> arr2) {
 // 애시당초 양쪽값을 비교해서 결과물을 정한다 할때 연산자를 생각했어야 하지 않나...
 //
 // 다른사람 풀이:
-vector<string> solution(int n, vector<int> arr1, vector<int> arr2) {
+vector<string> Solution(int n, vector<int> arr1, vector<int> arr2) {
     vector<string> answer;
     for (int i = 0; i < n; i++) {
         arr1[i] = arr1[i] | arr2[i];
@@ -118,4 +118,108 @@ vector<string> solution(int n, vector<int> arr1, vector<int> arr2) {
     return answer;
 }
 // 비트 연산자 공부하자...
+// 
+//_______________________________________________________________________________
+
+
+// 프머: 카드뭉치
 //
+string solution(vector<string> cards1, vector<string> cards2, vector<string> goal) {
+    string answer = "";
+    int i = 0;
+    int j = 0;
+
+    vector<string>::iterator it;
+    for (it = goal.begin(); it != goal.end(); it++)
+    {
+        if (i < cards1.size() && j < cards2.size())
+        {
+            if (*it == cards1[i])
+            {
+                i++;
+            }
+            else if (*it == cards2[j])
+            {
+                j++;
+            }
+            else
+            {
+                answer = "No";
+                break;
+            }
+        }
+        else if (i < cards1.size())
+        {
+            if (*it == cards1[i])
+            {
+                i++;
+            }
+            else
+            {
+                answer = "No";
+                break;
+            }
+        }
+        else if (j < cards2.size())
+        {
+            if (*it == cards2[j])
+            {
+                j++;
+            }
+            else
+            {
+                answer = "No";
+                break;
+            }
+        }
+        answer = "Yes";
+    }
+    return answer;
+}
+//
+// 인덱스를 벗어난 값을 가리키면 터지니까 안터지는 방향으로 코딩을 했음;;
+// 다른 사람 풀이 중에 신경 쓰였던 부분이 있는데 
+string solution(vector<string> cards1, vector<string> cards2, vector<string> goal) {
+string answer = "Yes";
+
+int i1 = 0;
+int i2 = 0;
+
+for (const auto& v : goal)
+{
+    if (i1 != cards1.size() && cards1[i1] == v) // 왼쪽이 false이므로 오른쪽 실행 안 함
+    {                                           // 따라서 터질 수 있는 조건이지만 터지지 않음
+        int c = 0;
+        i1++;
+    }
+    else if (i2 != cards2.size() && cards2[i2] == v)
+    {
+        i2++;
+    }
+    else
+    {
+        answer = "No";
+        break;
+    }
+}
+
+return answer;
+}
+// 왼쪽부터 조건 체크,위의 if문의 왼쪽이 false면 오른쪽을 실행하지 않음
+// 인덱스 벗어난 값을 건드리면 터지는게 맞지만 실행되지 않으므로 안 터짐
+// 흠
+
+// 범위 기반 for문 
+string solution(vector<string> cards1, vector<string> cards2, vector<string> goal) {
+    int c1 = 0, c2 = 0;
+    for (const string& s : goal) {       // 컴파일러가 반복 횟수를 명확히 알 수 있는 데이터 형식에 사용
+        if (s == cards1[c1]) c1++;       
+        else if (s == cards2[c2]) c2++;
+        else return "No";
+    }
+    return "Yes";
+}
+//__________________________________________________________________________________
+
+
+

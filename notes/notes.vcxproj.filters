@@ -13,13 +13,16 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="소스 파일\notes">
+      <UniqueIdentifier>{67e48708-149c-40b8-aaaa-43166f60d562}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="notes.cpp">
-      <Filter>소스 파일</Filter>
-    </ClCompile>
     <ClCompile Include="261206.cpp">
       <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="notes.cpp">
+      <Filter>소스 파일\notes</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

@@ -350,6 +350,53 @@ int solution(string s) {
     return answer;
 }
 // 이렇게 푼 사람 고수인듯;; compare 함수중에 저렇게 오버로딩된거 어케 알았대;;
+//_____________________________________________________________________________________
 
 
+// 프머: 폰켓몬
+// 
+int solution(vector<int> nums)
+{
+    int answer = 0;
+
+    vector<int> tempvec = {};
+    vector<int>::iterator iter;
+    vector<int>::iterator tempiter;
+
+    tempvec.push_back(nums[0]);
+
+    for (iter = nums.begin(); iter != nums.end(); iter++)
+    {
+        for (tempiter = tempvec.begin(); tempiter != tempvec.end(); tempiter++)
+        {
+            if (*tempiter == *iter)
+            {
+                break;
+            }
+        }
+
+        if (*tempiter != *iter)
+        {
+            tempvec.push_back(*iter);
+        }
+    }
+
+    int size = tempvec.size();
+    answer = (size < nums.size() / 2) ? size : nums.size() / 2;
+
+    return answer;
+}
+// 종류를 숫자로 구분할 수 있다는 점을 생각했어야 했다...
+// sort()도 사용할 수 있고 직접 비교할 수 있으니까.
+
+// 다른 사람의 풀이: 
+// 
+#include <unordered_set>
+
+int solution(vector<int> nums) {
+    unordered_set<int> s(nums.begin(), nums.end());
+
+    return min(nums.size() / 2, s.size());
+}
+//
 

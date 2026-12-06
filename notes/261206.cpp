@@ -207,7 +207,6 @@ return answer;
 }
 // 왼쪽부터 조건 체크,위의 if문의 왼쪽이 false면 오른쪽을 실행하지 않음
 // 인덱스 벗어난 값을 건드리면 터지는게 맞지만 실행되지 않으므로 안 터짐
-// 흠
 
 // 범위 기반 for문 
 string solution(vector<string> cards1, vector<string> cards2, vector<string> goal) {
@@ -220,6 +219,137 @@ string solution(vector<string> cards1, vector<string> cards2, vector<string> goa
     return "Yes";
 }
 //__________________________________________________________________________________
+
+// 프머: 숫자 문자열과 영단어
+// 
+// 진짜 방법을 몰라서 알파벳 나오면 분류하는 방법을 택함
+// 근데 다시는 하면 안될듯...
+int solution(string s) {
+    int answer = 0;
+    string sample = s;
+
+    for (int i = 0; i < sample.size(); i++)
+    {
+        if (sample[i] > 'a')
+        {
+            if (sample[i] == 'z')
+            {
+                sample.erase(i, 4);
+                sample.insert(i, "0");
+            }
+            else if (sample[i] == 'o')
+            {
+                sample.erase(i, 3);
+                sample.insert(i, "1");
+            }
+
+            if (sample[i] == 't')
+            {
+                if (sample[i + 1] == 'w')
+                {
+                    sample.erase(i, 3);
+                    sample.insert(i, "2");
+                }
+                else
+                {
+                    sample.erase(i, 5);
+                    sample.insert(i, "3");
+                }
+            }
+
+
+            if (sample[i] == 'f')
+            {
+                if (sample[i + 1] == 'o')
+                {
+                    sample.erase(i, 4);
+                    sample.insert(i, "4");
+                }
+                else
+                {
+                    sample.erase(i, 4);
+                    sample.insert(i, "5");
+                }
+            }
+
+            if (sample[i] == 's')
+            {
+                if (sample[i + 1] == 'i')
+                {
+                    sample.erase(i, 3);
+                    sample.insert(i, "6");
+                }
+                else
+                {
+                    sample.erase(i, 5);
+                    sample.insert(i, "7");
+                }
+            }
+
+            if (sample[i] == 'e')
+            {
+                sample.erase(i, 5);
+                sample.insert(i, "8");
+            }
+            else if (sample[i] == 'n')
+            {
+                sample.erase(i, 4);
+                sample.insert(i, "9");
+            }
+
+        }
+    }
+
+    const char* ch = sample.c_str();
+    answer = atoi(ch);
+
+    return answer;
+}
+
+// 
+// regex(=정규표현식)와 string의 compare()를 익히자
+
+#include <regex>
+//#include <string> ...stoi는 string 헤더 필요
+
+int solution(string s) {
+    s = regex_replace(s, regex("zero"), "0");
+    s = regex_replace(s, regex("one"), "1");
+    s = regex_replace(s, regex("two"), "2");
+    s = regex_replace(s, regex("three"), "3");
+    s = regex_replace(s, regex("four"), "4");
+    s = regex_replace(s, regex("five"), "5");
+    s = regex_replace(s, regex("six"), "6");
+    s = regex_replace(s, regex("seven"), "7");
+    s = regex_replace(s, regex("eight"), "8");
+    s = regex_replace(s, regex("nine"), "9");
+    return stoi(s);         
+}
+
+//혹은 다음과 같이 풀 수 있다.
+
+int solution(string s) {
+    int answer = 0;
+
+    string num_str[] = { "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine" };
+    int len = s.length();
+
+    for (int i = 0; i < len; i++) {
+        if (s[i] >= '0' && s[i] <= '9') {
+            answer = answer * 10 + s[i] - '0';   //만약 숫자라면 answer값을 앞으로 밀고 숫자를 더해준다
+        }
+        else {
+            for (int j = 0; j < 10; j++) {
+                if (!num_str[j].compare(0, num_str[j].length(), s, i, num_str[j].length())) {
+                    answer = answer * 10 + j;
+                }                              //알파벳의 경우 num_str[j] 즉, 영단어 중 하나를
+            }                                  //영단어 처음부터 끝을(0, num_str[j].length())
+                                               //확인하고 싶은 s의 원소를 i번째부터 num_str[j].length()개만큼
+        }                                      //비교하여 같으면 0을 return. 그러면 거짓 처리되므로 !로 뒤집는다
+    }
+    return answer;
+}
+// 이렇게 푼 사람 고수인듯;; compare 함수중에 저렇게 오버로딩된거 어케 알았대;;
 
 
 
